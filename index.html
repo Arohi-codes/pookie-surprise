@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World For Pookie ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#fff7f7;
+--pink:#e7a4b7;
+--rose:#bd758d;
+--dark:#754c5b;
+--muted:#ad8994;
+--cream:#fffdf9;
+--lav:#eee6f6;
+--line:#f0dce2;
+}
+
+body{
+background:var(--bg);
+color:var(--dark);
+font-family:'DM Sans',sans-serif;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:radial-gradient(#dba8b8 0.7px,transparent .7px);
+background-size:23px 23px;
+opacity:.22;
+z-index:0;
+}
+
+.progress{
+position:fixed;
+top:0;left:0;
+height:3px;
+width:10%;
+background:var(--rose);
+z-index:20;
+transition:.5s;
+}
+
+.screen{
+display:none;
+min-height:100vh;
+padding:60px 18px 35px;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+z-index:1;
+}
+
+.screen.active{
+display:flex;
+animation:enter .7s ease;
+}
+
+.content{
+width:100%;
+max-width:510px;
+margin:auto;
+}
+
+@keyframes enter{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+0%{transform:translateY(0) rotate(0deg)}
+50%{transform:translateY(-12px) rotate(5deg)}
+100%{transform:translateY(0) rotate(0deg)}
+}
+
+@keyframes rise{
+from{transform:translateY(10vh);opacity:0}
+20%{opacity:.7}
+to{transform:translateY(-110vh);opacity:0}
+}
+
+@keyframes pulse{
+50%{transform:scale(1.07)}
+}
+
+@keyframes glow{
+50%{box-shadow:0 0 35px #e9b5c555}
+}
+
+.script{
+font-family:'Sacramento',cursive;
+font-size:clamp(48px,11vw,72px);
+line-height:1.1;
+color:var(--rose);
+font-weight:400;
+}
+
+.serif{
+font-family:'Playfair Display',serif;
+}
+
+.eyebrow{
+font-size:10px;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(--muted);
+margin-bottom:18px;
+}
+
+p{
+font-size:14px;
+line-height:2;
+margin:14px 0;
+color:#886b77;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-weight:500;
+font-size:27px;
+margin:12px 0;
+}
+
+.card{
+background:rgba(255,253,249,.88);
+border:1px solid var(--line);
+border-radius:4px;
+padding:28px 23px;
+margin:20px 0;
+box-shadow:0 12px 40px #9e647411;
+position:relative;
+}
+
+.card:before{
+content:"";
+position:absolute;
+inset:6px;
+border:1px solid #f5e6e9;
+pointer-events:none;
+}
+
+button{
+font-family:'DM Sans',sans-serif;
+cursor:pointer;
+border:none;
+background:var(--rose);
+color:white;
+padding:14px 25px;
+border-radius:3px;
+font-size:11px;
+letter-spacing:1.5px;
+margin:8px 4px;
+transition:.3s;
+}
+
+button:hover{
+background:#a75c77;
+transform:translateY(-3px);
+}
+
+.secondary{
+background:#eee4f1;
+color:#876a8a;
+}
+
+.secondary:hover{background:#dfcce8}
+
+.next{
+margin-top:18px;
+}
+
+.stamp{
+display:inline-block;
+border:1px solid #e9c9d3;
+padding:8px 14px;
+color:var(--rose);
+font-size:10px;
+letter-spacing:2px;
+transform:rotate(-4deg);
+margin:14px;
+}
+
+.big{
+font-size:75px;
+display:block;
+margin:20px;
+animation:float 3s infinite ease-in-out;
+}
+
+.bow{
+font-size:35px;
+color:#d98ca8;
+}
+
+.page{
+font-size:10px;
+letter-spacing:3px;
+color:#b99ba5;
+margin-top:28px;
+}
+
+.divider{
+color:#dba6b8;
+letter-spacing:8px;
+margin:20px;
+}
+
+.letter{
+background:#fffaf6;
+padding:24px;
+border:1px solid #ecd6d8;
+text-align:left;
+line-height:2;
+font-family:'Playfair Display',serif;
+font-size:15px;
+}
+
+.float{
+position:fixed;
+z-index:30;
+pointer-events:none;
+bottom:-30px;
+animation:rise 8s linear forwards;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:18px 0;
+}
+
+.choice{
+background:#fff;
+border:1px solid var(--line);
+color:var(--dark);
+width:100%;
+min-height:75px;
+padding:15px;
+font-size:12px;
+letter-spacing:0;
+line-height:1.6;
+}
+
+.choice:hover,.choice:focus{
+background:#fae8ee;
+color:var(--rose);
+}
+
+.wish{
+font-family:'Playfair Display',serif;
+font-size:20px;
+line-height:1.8;
+color:var(--rose);
+min-height:105px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.envelope{
+font-size:90px;
+cursor:pointer;
+display:inline-block;
+animation:pulse 2s infinite;
+}
+
+footer{
+font-size:10px;
+letter-spacing:2px;
+color:#bd9ba8;
+margin-top:25px;
+}
+
+@media(max-width:380px){
+.card{padding:22px 16px}
+h2{font-size:23px}
+button{padding:12px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- 01 WELCOME -->
+<section class="screen active">
+<div class="content">
+
+<div class="eyebrow">A tiny corner of the universe</div>
+<div class="bow">୨୧</div>
+<span class="big">💌</span>
+
+<h1 class="script">A little world<br>for Pookie</h1>
+
+<p>Somewhere between all the stars, miles and moments, I made a little something just for you.</p>
+
+<div class="stamp">A SPECIAL DELIVERY · 2027</div>
+
+<div class="card">
+<p>Dear Pookie,</p>
+<h2 class="serif">This one's all yours.</h2>
+<p>Ten little pages, countless wishes and a whole lot of pink.</p>
+</div>
+
+<button onclick="next()">ENTER MY LITTLE WORLD ♡</button>
+<div class="page">01 — 10</div>
+</div>
+</section>
+
+<!-- 02 DISTANCE -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">A note from miles away</div>
+<span class="big">🌙</span>
+<h1 class="script">Distance means<br>so little...</h1>
+
+<div class="card">
+<p class="eyebrow">A little thought</p>
+<h2>Two places, one beautiful connection.</h2>
+<div class="divider">✧ ♡ ✧</div>
+<p>We may not be able to look at the same sky from the same window, share the same cup of coffee or spend every moment together.</p>
+<p>But there's something beautiful about finding happiness in a message, a random call, a silly joke or a simple good morning.</p>
+<p>And until the miles become memories, let's keep collecting little moments from wherever we are.</p>
+<h2 class="script">A little closer, always. ♡</h2>
+</div>
+
+<button onclick="next()">TURN THE PAGE →</button>
+<div class="page">02 — 10</div>
+</div>
+</section>
+
+<!-- 03 VIRTUAL HUG -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">Your special delivery</div>
+<span class="big" id="hugEmoji">🧸</span>
+<h1 class="script">Hug delivery!</h1>
+
+<div class="card">
+<h2 id="hugTitle">One virtual hug, please.</h2>
+<p id="hugMessage">Since I cannot send an actual hug through this screen, here's the next best thing.</p>
+<div class="divider">♡ ♡ ♡</div>
+<button onclick="sendHug()">RECEIVE YOUR HUG</button>
+</div>
+
+<p id="hugExtra">Delivery charges: absolutely zero. Happiness: unlimited.</p>
+<button class="secondary" onclick="next()">NEXT →</button>
+<div class="page">03 — 10</div>
+</div>
+</section>
+
+<!-- 04 QUIZ -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">A very serious investigation</div>
+<span class="big">🎀</span>
+<h1 class="script">The Pookie test</h1>
+<p>Let's see if you can pass this extremely unserious examination.</p>
+
+<div class="card">
+<p id="quizNumber" class="eyebrow">QUESTION 01</p>
+<h2 id="quizQuestion">What is Pookie's official occupation?</h2>
+<div id="quizAnswers">
+<button class="choice" onclick="checkQuiz(0)">Professional sleepyhead</button>
+<button class="choice" onclick="checkQuiz(1)">CEO of cuteness</button>
+<button class="choice" onclick="checkQuiz(2)">All of the above</button>
+</div>
+<p id="quizResponse" class="wish" style="font-size:17px"></p>
+<button id="quizNext" style="display:none" onclick="loadNextQuiz()">NEXT QUESTION →</button>
+</div>
+
+<div class="page">04 — 10</div>
+</div>
+</section>
+
+<!-- 05 WISH JAR -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">A jar full of good things</div>
+<span class="big">🏺</span>
+<h1 class="script">Little wishes<br>for you</h1>
+
+<div class="card">
+<p>Every time you tap the button, a new wish will appear.</p>
+<div class="divider">✧</div>
+<div class="wish" id="wishText">May your days be as lovely as your biggest dreams. ♡</div>
+<button onclick="newWish()">PICK A WISH ✨</button>
+</div>
+
+<p>May the universe be extra kind to you this year.</p>
+<button class="secondary" onclick="next()">NEXT →</button>
+<div class="page">05 — 10</div>
+</div>
+</section>
+
+<!-- 06 OPEN WHEN -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">Little letters, just for you</div>
+<span class="big">✉️</span>
+<h1 class="script">Open when...</h1>
+<p>Choose whichever little letter you need today.</p>
+
+<div class="grid">
+<button class="choice" onclick="openLetter(0)">☁️<br>You're bored</button>
+<button class="choice" onclick="openLetter(1)">🌧️<br>You're sad</button>
+<button class="choice" onclick="openLetter(2)">⭐<br>You need motivation</button>
+<button class="choice" onclick="openLetter(3)">🌙<br>You miss me</button>
+</div>
+
+<div class="card">
+<div class="letter" id="letterText">
+My dear Pookie,<br><br>
+Pick an envelope above. A little message is waiting for you. ♡
+</div>
+</div>
+
+<button class="secondary" onclick="next()">NEXT →</button>
+<div class="page">06 — 10</div>
+</div>
+</section>
+
+<!-- 07 COMPLIMENT GENERATOR -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">An important announcement</div>
+<span class="big">🌷</span>
+<h1 class="script">Reasons to smile</h1>
+
+<div class="card">
+<p>Official reminder: you are wonderful, and I have evidence.</p>
+<div class="divider">♡</div>
+<div class="wish" id="compliment">You deserve all the happiness in the world.</div>
+<button onclick="compliment()">TELL ME ANOTHER ♡</button>
+</div>
+
+<p>Warning: compliments may be repeated because you're that special.</p>
+<button class="secondary" onclick="next()">NEXT →</button>
+<div class="page">07 — 10</div>
+</div>
+</section>
+
+<!-- 08 LETTER -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">Confidential · Only for Pookie</div>
+<span class="big">💌</span>
+<h1 class="script">A letter from me</h1>
+
+<div class="card">
+<p>There's something about little moments that makes them unforgettable.</p>
+<p>A random conversation, a silly laugh, a message at the right time, or knowing someone is thinking about you even when they're far away.</p>
+<p>I hope we never stop finding happiness in these little things.</p>
+<p>I hope you always feel appreciated, supported and encouraged to chase every dream you have.</p>
+<div class="divider">✧ ♡ ✧</div>
+<h2 class="script">You deserve beautiful things.</h2>
+</div>
+
+<button onclick="next()">ONE MORE PAGE →</button>
+<div class="page">08 — 10</div>
+</div>
+</section>
+
+<!-- 09 NEW YEAR -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">A brand new chapter</div>
+<span class="big">🎆</span>
+<h1 class="script">Hello, 2027!</h1>
+
+<div class="card">
+<div class="stamp">365 DAYS OF POSSIBILITIES</div>
+<h2>My wishes for your new year</h2>
+<p>May you find courage when things feel difficult.</p>
+<p>May your hard work turn into beautiful achievements.</p>
+<p>May you discover new things, visit lovely places and make memories worth keeping.</p>
+<p>May your heart stay peaceful and your smile stay bright.</p>
+<p>May every new morning bring a reason to be excited about life.</p>
+<div class="divider">♡ ✧ ♡</div>
+<h1 class="script">You deserve the best!</h1>
+</div>
+
+<button onclick="celebrate()">CELEBRATE 2027 ✨</button>
+<p id="celebrateText"></p>
+<button class="secondary" onclick="next()">FINAL SURPRISE →</button>
+<div class="page">09 — 10</div>
+</div>
+</section>
+
+<!-- 10 END -->
+<section class="screen">
+<div class="content">
+
+<div class="eyebrow">And finally...</div>
+<span class="big">🎀</span>
+<h1 class="script">For my Pookie</h1>
+
+<div class="card">
+<p>Dear Pookie,</p>
+<p>If there's one thing I want you to take from this little website, it's this:</p>
+<h2 class="serif">You are worth celebrating.</h2>
+<p>Not just on New Year's Eve, not just on special occasions, but on ordinary Tuesdays, random afternoons and every little day in between.</p>
+<p>I hope this year gives you more reasons to laugh, more dreams to chase and more beautiful memories to make.</p>
+<p>And even though there's a little distance between us, I hope this tiny surprise made you feel a little closer today.</p>
+<div class="divider">♡ ✧ ♡</div>
+<h1 class="script">Happy New Year!</h1>
+<p>With lots of love and tiny bows,</p>
+<h2 class="script">Your favourite person ♡</h2>
+</div>
+
+<button onclick="restart()">READ IT ALL AGAIN ↻</button>
+<footer>MADE ESPECIALLY FOR POOKIE · 2027</footer>
+<div class="page">10 — 10</div>
+</div>
+</section>
+
+<script>
+let current=0;
+const screens=document.querySelectorAll('.screen');
+
+function show(){
+ screens.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('progress').style.width=((current+1)*10)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(){
+ if(current<9){current++;show();}
+}
+function restart(){current=0;show();}
+
+const hearts=['♡','✧','🎀','🌸','✨','💗'];
+
+function createFloat(){
+ const el=document.createElement('span');
+ el.className='float';
+ el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.fontSize=(13+Math.random()*18)+'px';
+ el.style.animationDuration=(6+Math.random()*5)+'s';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),11000);
+}
+setInterval(createFloat,800);
+
+function sendHug(){
+ document.getElementById('hugEmoji').textContent='🫂';
+ document.getElementById('hugTitle').textContent='HUG SUCCESSFULLY DELIVERED!';
+ document.getElementById('hugMessage').textContent='A giant virtual hug, a little extra warmth and a reminder that you are appreciated. ♡';
+ document.getElementById('hugExtra').textContent='Delivery status: COMPLETED. Receiver: THE CUTEST POOKIE.';
+}
+
+const questions=[
+ {
+ q:"What is Pookie's official occupation?",
+ a:["Professional sleepyhead","CEO of cuteness","All of the above"],
+ correct:2
+ },
+ {
+ q:"What should Pookie do when having a bad day?",
+ a:["Be kind to himself","Give up on everything","Forget to smile forever"],
+ correct:0
+ },
+ {
+ q:"What is the most important mission for 2027?",
+ a:["Collect happiness","Chase dreams","Both, obviously!"],
+ correct:2
+ }
+];
+let qi=0;
+
+function renderQuiz(){
+ const item=questions[qi];
+ document.getElementById('quizNumber').textContent='QUESTION 0'+(qi+1);
+ document.getElementById('quizQuestion').textContent=item.q;
+ document.getElementById('quizAnswers').innerHTML=item.a.map((a,i)=>
+ `<button class="choice" onclick="checkQuiz(${i})">${a}</button>`).join('');
+ document.getElementById('quizResponse').textContent='';
+ document.getElementById('quizNext').style.display='none';
+}
+function checkQuiz(i){
+ const correct=questions[qi].correct;
+ document.getElementById('quizResponse').textContent=
+ i===correct?'PERFECT! A GOLD STAR FOR YOU ⭐':'HAHA! Cute attempt. You still get a gold star! ♡';
+ document.getElementById('quizNext').style.display='inline-block';
+ document.querySelectorAll('#quizAnswers button').forEach(b=>b.disabled=true);
+}
+function loadNextQuiz(){
+ qi++;
+ if(qi>=questions.length){
+  qi=0;
+  next();
+ }else renderQuiz();
+}
+
+const wishes=[
+"May every dream you whisper to yourself find a way to come true. ♡",
+"May you always have the courage to begin again.",
+"May your efforts turn into achievements you are proud of.",
+"May your life be full of peaceful mornings and happy evenings.",
+"May you meet wonderful opportunities everywhere you go.",
+"May you never run out of reasons to smile.",
+"May you always believe in your own potential.",
+"May this year surprise you in the most beautiful ways.",
+"May your heart always find a little sunshine.",
+"May 2027 become a chapter you remember with happiness.",
+"May you always feel loved, valued and appreciated.",
+"May all the little things you've been hoping for find their way to you."
+];
+function newWish(){
+ const w=wishes[Math.floor(Math.random()*wishes.length)];
+ const el=document.getElementById('wishText');
+ el.style.opacity=0;
+ setTimeout(()=>{el.textContent=w;el.style.opacity=1},200);
+}
+
+const letters=[
+"Dear Pookie,<br><br>Boredom alert! Go find a snack, watch something funny, and do something completely random. You are officially allowed to be silly today. ♡",
+"Dear Pookie,<br><br>Not every day has to be perfect. Take your time, be gentle with yourself and remember that one difficult day does not define your whole life. Sending you a little sunshine. 🌷",
+"Dear Pookie,<br><br>You are capable of so many wonderful things. Keep working towards your dreams, even when progress feels slow. Small steps still count. I believe in your potential! ⭐",
+"Dear Pookie,<br><br>Distance can make some moments difficult, but I hope you remember that thoughtful messages, memories and little moments can make the world feel smaller. Here's a virtual hug. 🧸"
+];
+
+function openLetter(i){
+ document.getElementById('letterText').innerHTML=letters[i];
+}
+
+const compliments=[
+"Your existence makes ordinary days a little brighter. ♡",
+"Never underestimate how much potential you carry.",
+"You're someone's favourite notification. 🎀",
+"Your dreams deserve all your dedication.",
+"You have a lovely way of making moments memorable.",
+"Your smile deserves its own appreciation day.",
+"You deserve happiness without having to earn it.",
+"Being yourself is already something wonderful.",
+"You're doing better than you sometimes realise.",
+"Never forget how special your little world is."
+];
+function compliment(){
+ const el=document.getElementById('compliment');
+ el.style.opacity=0;
+ setTimeout(()=>{
+  el.textContent=compliments[Math.floor(Math.random()*compliments.length)];
+  el.style.opacity=1;
+ },200);
+}
+
+function celebrate(){
+ document.getElementById('celebrateText').textContent=
+ '🎉 HAPPY NEW YEAR, POOKIE! 🎉 Wishing you the loveliest year ever! ♡';
+ for(let i=0;i<45;i++){
+  setTimeout(createFloat,i*50);
+ }
+}
+</script>
+</body>
+</html>
