@@ -1,37 +1,30 @@
-# 🎀 A Little Website for My Favourite People
+# 💗 A Little Surprise for My Pookie
 
-Welcome to our little corner of the internet! ♡
+A tiny corner of the internet, made with lots of love, just for my favourite person. 🎀
 
-This website is a small collection of memories, letters, appreciation and surprises dedicated to three very special friends — **Latika, Vrinda and Kanishka.**
+This website is a special New Year surprise for my pookie! Even though we're miles apart, I wanted to create something that feels a little closer and reminds us that distance doesn't make someone any less special.
 
-It's made with lots of love to celebrate our friendship, remember the little moments and make the end of 2026 a little more special.
+## ✨ What's Inside?
 
-## 💌 What's Inside?
+- Cute surprises
+- Sweet wishes for the New Year
+- Little reminders
+- Fun and adorable moments
+- A whole lot of love!
 
-- Personal letters for each friend
-- Sweet appreciation messages
-- A little memory lane
-- Open When... messages
-- Fun friendship awards
-- A letter to our future selves
-- A cute digital scrapbook
-- A special New Year surprise!
-
-## ✨ Made With
+## 🎀 Made With
 
 - HTML
 - CSS
 - JavaScript
-- Lots of creativity and love ♡
+- Love, creativity and a little bit of craziness ♡
 
-## 🌷 A Little Note
+## 🌷 A Little Message
 
-Some memories are too precious to stay only in our minds, so I made them a little home on the internet.
+No matter how many miles are between us, here's a little reminder that you're special. I hope this tiny website makes you smile and makes your New Year a little more memorable.
 
-Here's to more laughter, more memories and a beautiful 2027!
-
-**One friendship, countless memories, endless little moments. ♡**
+**A little website, a big surprise, and one very special pookie. 💌**
 
 ---
 
-*Made with love, just for us. 🎀*
+*Made with love, just for my pookie. ♡*
